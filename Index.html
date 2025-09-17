@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SSC Mock Test</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>Qumtta Padhakoo Gang [Current Affair NTPC Answer KEY-01]</header>
+  <div class="candidate-name" id="candidateName"></div>
+  <div class="timer-box" id="timer">00:00</div>
+<button id="hamburger">☰</button>
+
+  <!-- Login Box -->
+<div class="login-box" id="loginBox" style="display:block;">
+  <h2>Login to Start Mock Test</h2>
+  <label>Candidate Name: <input type="text" id="loginName"></label><br><br>
+  <label>Password: <input type="password" id="loginPass"></label><br><br>
+  <button onclick="startTest()">Start Test</button>
+  <div class="error" id="loginError"></div>
+</div>
+
+
+  <!-- Test Area -->
+  <div class="main" id="testArea" style="display:none;">
+    <div id="sidebar">
+  <div class="question-palette" id="palette"></div>
+  <div class="bottom-box">
+    
+    <div>Attempted: <span id="attemptedCount">0</span></div>
+  </div>
+</div>
+
+    <div class="content">
+      <div class="top-bar" id="buttonsBar">
+        <button onclick="prevQuestion()">Previous</button>
+        <button onclick="clearResponse()">Clear</button>
+        <button onclick="markForReview()">Mark Review</button>
+        <button onclick="saveNext()">Save & Next</button>
+        <button onclick="submitTest()">Submit</button>
+      </div>
+      <div class="question-box" id="questionBox"></div>
+    </div>
+  </div>
+
+  <!-- Thanks Page -->
+  <div class="thanks-box" id="thanksBox">
+    <h2>Thanks for taking test</h2>
+    <button onclick="showDashboard()">Go to Dashboard</button>
+  </div>
+
+  <!-- Dashboard -->
+  <div class="dashboard-box" id="dashboardBox">
+    <div class="score-box" id="scoreBox"></div>
+    <div class="dashboard">
+      <div class="summary-box" id="summaryBox"></div>
+      <div style="flex:1">
+        <div class="question-table" id="questionTable"></div>
+        <div class="review-box" id="reviewBox"></div>
+      </div>
+    </div>
+  </div>
+<script src="question.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

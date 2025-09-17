@@ -1,0 +1,292 @@
+    body {
+      margin: 0;
+      font-family: "Times New Roman", serif;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      background: #f9f9f9;
+    }
+    header {
+      background: white;
+      color: darkblue;
+      text-align: left;
+      padding: 10px 20px;
+      font-size: 24px;
+      font-weight: bold;
+      border-bottom: 2px solid #ccc;
+      position: relative;
+    }
+    .main {
+      flex: 1;
+      display: flex;
+      overflow: hidden;
+    }
+    /* PC view (normal sidebar) */
+#sidebar {
+  width: 250px;
+  background: #f4f4f4;
+  height: 100vh;
+  padding: 15px;
+  box-sizing: border-box;
+  float: left;
+}
+
+/* Mobile view (hide sidebar by default) */
+@media (max-width: 768px) {
+  #sidebar {
+    position: fixed;
+    top: 0;
+    left: -250px;   /* hidden initially */
+    float: none;
+    transition: left 0.3s ease;
+    z-index: 1000;
+  }
+
+  #sidebar.active {
+    left: 0;  /* slide in when active */
+  }
+
+  .content {
+    margin-left: 0; /* content full width */
+  }
+}
+
+    .question-palette {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    overflow-y: auto;
+  max-height: 70vh;
+}
+    .question-palette button {
+      width: 40px;
+      height: 40px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      cursor: pointer;
+      background: white;
+    }
+    .question-palette button.attempted { background: blue; color: white; }
+    .question-palette button.review { background: orange; color: white; }
+    .content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 10px;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .top-bar button {
+      background: #007bff;
+      color: white;
+      padding: 8px 15px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .top-bar button:hover { background: #0056b3; }
+    .question-box {
+      flex: 1;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 20px;
+      font-size: 16px;
+      overflow-y: auto;
+      background: white;
+    }
+    .bottom-box {
+      background: #e6e6e6;
+      padding: 10px;
+      border-radius: 8px;
+      text-align: center;
+      font-weight: bold;
+    }
+    .timer-box {
+      position: absolute;
+      right: 20px;
+      top: 15px;
+      background: #ff3333;
+      color: white;
+      padding: 5px 15px;
+      border-radius: 5px;
+      font-weight: bold;
+    }
+    .candidate-name {
+      position: absolute;
+      right: 200px;
+      top: 15px;
+      color: black;
+      font-weight: bold;
+    }
+    .thanks-box, .dashboard-box, .login-box {
+      display: none;
+      text-align: center;
+      padding: 20px;
+    }
+    .thanks-box button, .login-box button {
+      background: #007bff;
+      color: white;
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+    .thanks-box button:hover, .login-box button:hover { background: #0056b3; }
+    .score-box {
+      border: 2px solid #007bff;
+      border-radius: 10px;
+      padding: 15px;
+      margin: 10px;
+      background: #f9f9f9;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    .dashboard {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .summary-box {
+      width: 220px;
+      background: #eef;
+      padding: 15px;
+      border-radius: 8px;
+      text-align: left;
+    }
+    .summary-box p { margin: 5px 0; }
+    .question-table {
+      flex: 1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-content: flex-start;
+    }
+    .question-table button {
+      width: 70px;
+      height: 70px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-size: 12px;
+    }
+    .question-table button.correct { background: #28a745; color: white; }
+    .question-table button.wrong { background: #dc3545; color: white; }
+    .question-table button.skipped { background: white; color: black; }
+    .review-box {
+      margin-top: 20px;
+      padding: 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      background: #fafafa;
+      text-align: left;
+    }
+    .review-option {
+      padding: 5px;
+      border-radius: 5px;
+      margin-bottom: 5px;
+    }
+    .correct-option { background: #d4edda; }
+    .wrong-option { background: #f8d7da; }
+    .error { color: red; margin-top: 10px; font-weight: bold; }
+
+    /* 📱 Mobile-only Enhancements */
+    body.mobile header {
+      text-align: center;
+      font-size: 20px;
+    }
+    body.mobile .timer-box,
+    body.mobile .candidate-name {
+      position: static !important;
+      display: block;
+      margin: 5px auto;
+      text-align: center;
+    }
+    body.mobile .main {
+      flex-direction: column;
+    }
+    body.mobile .sidebar {
+      width: 100%;
+      margin-top: 10px;
+      order: 2;
+    }
+    body.mobile .content {
+      order: 1;
+    }
+    body.mobile .question-box {
+      margin: 0 0 15px 0;
+      width: 100%;
+      font-size: 15px;
+      padding: 12px;
+      word-wrap: break-word;
+    }
+    body.mobile .question-palette {
+      justify-content: center;
+    }
+    body.mobile .question-palette button {
+      width: 44px;
+      height: 44px;
+      font-size: 14px;
+    }
+    body.mobile .top-bar {
+      flex-wrap: wrap;
+    }
+    body.mobile .top-bar button {
+      flex: 1 1 45%;
+      margin: 5px;
+      font-size: 14px;
+      padding: 6px;
+    }
+/* Hamburger Button */
+#hamburger {
+  position: fixed;
+  bottom: 20px;   /* niche */
+  right: 20px;    /* right side */
+  font-size: 24px;
+  background: #0073e6;
+  color: white;
+  border: none;
+  padding: 12px 16px;
+  border-radius: 50%; /* gol button */
+  cursor: pointer;
+  z-index: 1100;
+  display: none; /* PC view me hidden */
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+
+/* Mobile View */
+@media (max-width: 768px) {
+  #hamburger {
+    display: block; /* Mobile me dikhega */
+  }
+
+  #sidebar { 
+    position: fixed;
+    top: 0;
+    left: -250px; /* hidden by default */
+    width: 250px;
+    height: 100%;
+    background: #f4f4f4;
+    transition: left 0.3s ease;
+    z-index: 1000;
+  }
+
+  #sidebar.active {
+    left: 0; /* show on toggle */
+  }
+
+  .content {
+    margin-left: 0; /* Mobile me full width */
+  }
+}
